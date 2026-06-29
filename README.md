@@ -7,31 +7,20 @@ A lightweight and secure blockchain implemented in C/C++. This project demonstra
 ## Structure du projet
 
 ```
-mini-blockchain/
-│
+Poloka/
 ├── core/              # Cœur de la blockchain
-│   ├── blockchain.h/.cpp   # Structure principale de la blockchain
-│   ├── block.h/.cpp        # Définition d'un bloc
-│   ├── transaction.h/.cpp  # Définition d'une transaction
+│   ├── blockchain.h/.cpp   # Chaîne de blocs
+│   ├── block.h/.cpp        # Blocs et hachage
+│   ├── transaction.h/.cpp  # Transactions
 │   ├── wallet.h/.cpp       # Portefeuilles et signatures
 │   └── pow.h/.cpp          # Preuve de travail
-│
 ├── network/           # Réseau P2P
-│   ├── node.h/.cpp        # Logique du nœud (API HTTP)
-│   └── peer.h/.cpp        # Découverte et synchronisation des pairs
-│
-├── explorer/          # Explorateur web
-│   ├── app.h/.cpp         # Application web
-│   └── templates/         # Templates HTML
-│
-├── tests/             # Tests unitaires
-│   ├── test_blockchain.h/.cpp
-│   ├── test_pow.h/.cpp
-│   └── test_wallet.h/.cpp
-│
-├── CMakeLists.txt     # Configuration CMake
-├── docker-compose.yml # Configuration Docker
-└── README.md          # Ce fichier
+│   ├── node.h/.cpp        # Nœud (API HTTP)
+│   └── peer.h/.cpp        # Synchronisation des pairs
+├── CMakeLists.txt
+├── Dockerfile
+├── docker-compose.yml
+└── README.md
 ```
 
 ## Dépendances
@@ -85,14 +74,11 @@ make
 ./build/node
 ```
 
-### Lancer l'explorateur web
+### Docker (optionnel)
 
 ```bash
-# L'explorateur écoutera sur le port 8080 par défaut
-./build/explorer
+docker compose up --build
 ```
-
-Ensuite, ouvrez votre navigateur sur `http://localhost:8080`
 
 ## Développement
 
